@@ -1,0 +1,1001 @@
+/* ============================================================================
+   THE UNWRITTEN — Phase 4 & Full-Screen Close-Up Writing Styles
+   ============================================================================ */
+
+/* Use Cormorant Garamond for elegant vintage display headings */
+.desk-brand__title,
+.archive-topbar__title,
+.settings-panel__title,
+.confirm-slip__title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 600;
+  letter-spacing: 0.14em !important;
+}
+
+.desk-brand__title {
+  font-size: clamp(1.5rem, 2.3vw, 2rem) !important;
+  line-height: 1.05;
+}
+
+.desk-brand__subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: none !important;
+  color: rgba(245, 238, 219, 0.72) !important;
+}
+
+/* Additional subtle desk props: ink bottle & ticking pocket clock */
+.desk-prop--inkwell {
+  top: 23%;
+  left: 16%;
+  width: 58px;
+  height: 58px;
+  opacity: 0.9;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.68));
+}
+
+.desk-prop--clock {
+  top: 15%;
+  left: 25%;
+  width: 74px;
+  height: 79px;
+  transform: rotate(-7deg);
+  opacity: 0.88;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.68));
+}
+
+.clock-second-hand {
+  transform-origin: 44px 49px;
+  animation: clockTick 60s steps(60, end) infinite;
+}
+
+@keyframes clockTick {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Ensure header props keep crystal-clear breathing room */
+.desk-prop--pen {
+  top: 17%;
+  left: 4.2%;
+}
+
+.desk-prop--coaster {
+  top: 15%;
+  right: 4.5%;
+}
+
+.desk-prop--clips {
+  top: 19%;
+  right: 17%;
+}
+
+/* ============================================================================
+   FULL-SCREEN INTIMATE CLOSE-UP WRITING VIEW
+   Shows the full sheet + ONLY the working top edge of the typewriter beneath it,
+   plus a warm focused typing lamp cone tracking the active line.
+   ============================================================================ */
+.ws-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 42%,
+    #2a1a0e 0%,
+    #160d07 58%,
+    #0a0503 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ws-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 40% at 50% 72%,
+      rgba(255, 208, 128, 0.14) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 95% 95% at 50% 50%,
+      transparent 52%,
+      rgba(4, 2, 1, 0.72) 100%
+    );
+  z-index: 1;
+}
+
+.ws-desk-frame {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 16px 68px;
+}
+
+.ws-paper-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 0;
+  z-index: 4;
+}
+
+.ws-paper-sheet {
+  position: relative;
+  width: min(740px, 94vw);
+  height: 100%;
+  max-height: calc(100vh - 186px);
+  padding: 46px 64px 72px;
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+  box-shadow:
+    0 24px 68px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -40px 56px rgba(38, 24, 10, 0.18);
+}
+
+.ws-typing-light-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.14s ease-out;
+}
+
+.ws-margin-rule {
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  right: 54px;
+  width: 1px;
+  border-right: 1px dashed rgba(122, 45, 36, 0.16);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ws-margin-rule--warn {
+  border-right-color: rgba(186, 68, 52, 0.62);
+  box-shadow: 0 0 10px rgba(212, 92, 58, 0.34);
+}
+
+.ws-paper-scroll {
+  position: relative;
+  z-index: 3;
+  transition: transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ws-paper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(72, 52, 28, 0.18);
+  font-family: var(--font-stamp);
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(68, 48, 26, 0.62);
+}
+
+.ws-paper-header__left,
+.ws-paper-header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ws-paper-num {
+  color: rgba(122, 45, 36, 0.85);
+  font-weight: 700;
+}
+
+.ws-paper-dot {
+  opacity: 0.45;
+}
+
+.ws-paper-body {
+  font-family: var(--font-typewriter);
+  font-size: clamp(14.5px, 1.35vw, 17px);
+  line-height: 28px;
+  white-space: pre;
+  min-height: 260px;
+}
+
+.ws-paper-line {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.ws-paper-line--active {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 224, 152, 0.22) 20%,
+    rgba(255, 224, 152, 0.22) 80%,
+    transparent 100%
+  );
+  border-radius: 2px;
+}
+
+.ws-char {
+  display: inline-block;
+  width: 0.615em;
+  text-align: center;
+}
+
+.ws-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 20px;
+  margin-left: 1px;
+  border-radius: 1px;
+  animation: caretBlink 0.9s steps(2, start) infinite;
+}
+
+.ws-placeholder-whisper {
+  margin: 18px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(74, 54, 30, 0.46);
+  white-space: normal;
+  pointer-events: none;
+}
+
+.ws-paper-entry-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 9, 4, 0.34) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Close-up Typewriter Working Top Edge (NO keyboard) */
+.ws-machine-edge {
+  position: relative;
+  width: min(860px, 98vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -10px;
+  z-index: 10;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.85));
+}
+
+.ws-carriage {
+  position: relative;
+  width: min(810px, 95vw);
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  will-change: transform;
+}
+
+.ws-paper-bail {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(748px, 88vw);
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f3efe6 0%, #9f988c 58%, #4d4840 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.56);
+  z-index: 12;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 96px;
+}
+
+.ws-bail-roller {
+  width: 30px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3a3630, #12110f 55%, #070606);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.ws-platen {
+  position: relative;
+  width: min(790px, 92vw);
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    #36322e 0%,
+    #1d1a17 24%,
+    #0e0d0b 64%,
+    #24211d 88%,
+    #080706 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.12),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.78),
+    0 8px 18px rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ws-knob {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 36px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(180deg, #2d2a26 0px, #131210 3px, #292622 5px);
+  border: 1px solid #4c463d;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.72);
+}
+
+.ws-knob--left {
+  left: -32px;
+}
+
+.ws-knob--right {
+  right: -32px;
+}
+
+.ws-return-lever {
+  position: absolute;
+  left: -20px;
+  top: 12px;
+  width: 92px;
+  height: 18px;
+  border: none;
+  background: none;
+  padding: 0;
+  z-index: 15;
+  transform-origin: right center;
+  transition: transform 0.16s var(--ease-mechanical);
+}
+
+.ws-return-lever::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 6px;
+  width: 82px;
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f3efe6, #969085 60%, #4e4941);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.56);
+}
+
+.ws-return-lever::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 16px;
+  border-radius: 50% 5px 5px 50%;
+  background: linear-gradient(180deg, #f8f5ee, #a8a296 58%, #5e584e);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.ws-return-lever--pulled {
+  transform: rotate(-16deg) translateX(14px);
+}
+
+.ws-ruler {
+  width: min(690px, 82vw);
+  height: 12px;
+  background: linear-gradient(180deg, #272420, #141210);
+  border-top: 1px solid rgba(231, 201, 133, 0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 12px;
+}
+
+.ws-ruler-tick {
+  width: 1px;
+  height: 4px;
+  background: rgba(231, 201, 133, 0.32);
+}
+
+.ws-ruler-tick--mid {
+  height: 6px;
+  background: rgba(231, 201, 133, 0.52);
+}
+
+.ws-ruler-tick--tall {
+  height: 9px;
+  background: rgba(231, 201, 133, 0.85);
+}
+
+/* Compact front enamel collar with spools, typebar fork & small typing lamp */
+.ws-collar {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  margin-top: -4px;
+  border-radius: 16px 16px 12px 12px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse 46% 80% at 50% 0%, rgba(255, 214, 132, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #2b2622 0%, #191715 45%, #0c0b0a 100%);
+  border: 1px solid rgba(185, 143, 69, 0.25);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 240, 210, 0.14),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.82);
+}
+
+.ws-spool {
+  width: 56px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #3d3730, #161412 68%, #090807);
+  border: 2px solid #595043;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s linear;
+}
+
+.ws-spool__hub {
+  width: 14px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--brass-light), var(--brass-dark));
+}
+
+.ws-strike-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Tiny warm focused reading lamp bulb aimed directly at the typing zone */
+.ws-typing-lamp {
+  position: relative;
+  width: 68px;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -10px;
+}
+
+.ws-typing-lamp__bulb {
+  width: 34px;
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #e7c06d, #fff3c8 50%, #e7c06d);
+  box-shadow:
+    0 0 12px rgba(255, 224, 148, 0.9),
+    0 -8px 28px rgba(255, 214, 128, 0.55);
+}
+
+.ws-typing-lamp__glow {
+  position: absolute;
+  bottom: 2px;
+  width: 240px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 222, 146, 0.34) 0%,
+    rgba(255, 200, 108, 0.1) 46%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+.ws-typeguide-fork {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ws-typebar-arm {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e6e2d8, #6f6a60);
+  opacity: 0.25;
+  transform-origin: bottom center;
+  transition: transform 0.055s ease-out, opacity 0.055s ease-out;
+}
+
+.ws-typebar-arm--strike {
+  opacity: 0.98;
+  transform: translateY(-9px) scaleY(1.3);
+}
+
+.ws-ribbon {
+  width: 112px;
+  height: 4px;
+  border-radius: 1px;
+  background: #1c1714;
+  border-top: 2px solid rgba(122, 45, 36, 0.55);
+}
+
+.ws-collar-brand {
+  margin-top: 2px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(231, 201, 133, 0.8);
+}
+
+.ws-collar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ws-margin-bell {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1d99d, #9f7531 70%, #5c3f14);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.ws-margin-bell--ring {
+  transform: scale(1.25);
+  box-shadow: 0 0 16px rgba(255, 224, 146, 0.95);
+}
+
+/* Centered minimal bottom footer bar inside WritingView */
+.ws-footer-wrap {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.ws-footer-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: rgba(18, 11, 6, 0.92);
+  border: 1px solid rgba(231, 201, 133, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  max-width: 98vw;
+}
+
+.ws-footer-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(231, 201, 133, 0.22);
+  flex-shrink: 0;
+}
+
+.ws-footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: rgba(245, 238, 219, 0.84);
+  white-space: nowrap;
+}
+
+.ws-meta-sep {
+  opacity: 0.45;
+}
+
+.ws-saved-label {
+  color: rgba(231, 201, 133, 0.88);
+}
+
+.ws-line-warn {
+  color: #f0aa7c;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   FINISH CONFIRMATION SLIP
+   ============================================================================ */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 4, 2, 0.64);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.confirm-slip {
+  width: min(400px, 92vw);
+  padding: 28px 30px;
+  border-radius: 3px;
+  background: #f2e7ce;
+  color: #1e1914;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.72),
+    inset 0 0 28px rgba(108, 76, 36, 0.16),
+    inset 0 0 0 1px rgba(108, 76, 36, 0.28);
+}
+
+.confirm-slip__stamp {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgba(122, 45, 36, 0.6);
+  color: #7a2d24;
+  font-family: var(--font-stamp);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.confirm-slip__title {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+  color: #261b12;
+}
+
+.confirm-slip__body {
+  margin: 0 0 22px;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: rgba(42, 31, 20, 0.82);
+}
+
+.confirm-slip__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ============================================================================
+   ANIMATED WAX SEAL STAMP (inside FoldingTransition)
+   ============================================================================ */
+.fold-panel__date-meta {
+  padding: 16px 24px 0;
+  font-family: var(--font-stamp);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: rgba(84, 62, 38, 0.6);
+  text-transform: uppercase;
+}
+
+.fold-sealed-caption {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(84, 54, 24, 0.78);
+}
+
+.fold-wax-stamp {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #bf4f3e 0%, #83291f 62%, #4a120d 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 205, 185, 0.4),
+    inset 0 -3px 6px rgba(34, 6, 4, 0.6),
+    0 8px 18px rgba(0, 0, 0, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 195, 175, 0.2);
+}
+
+.fold-wax-stamp span {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: rgba(255, 224, 200, 0.85);
+  text-shadow: 0 1px 2px rgba(42, 8, 5, 0.8);
+}
+
+/* ============================================================================
+   ARCHIVE EXTRA METADATA
+   ============================================================================ */
+.archive-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(245, 238, 219, 0.62);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+.archive-packet-card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.archive-packet-card__num {
+  font-family: var(--font-stamp);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-burgundy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.archive-packet-card__date {
+  white-space: nowrap;
+  font-size: 0.61rem;
+  opacity: 0.8;
+}
+
+.archive-letter {
+  width: min(740px, 94vw) !important;
+  padding: 50px 56px 64px !important;
+}
+
+.archive-letter__body {
+  font-size: 0.92rem !important;
+  line-height: 1.82 !important;
+}
+
+.archive-letter__num {
+  font-family: var(--font-stamp);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-burgundy);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.archive-letter__submeta {
+  font-size: 0.66rem;
+  color: rgba(74, 54, 30, 0.66);
+  margin-top: 4px;
+}
+
+/* ============================================================================
+   SETTINGS DRAWER (Paper Styles, Ink Colours, Ambient Sound, Ritual Toggles)
+   ============================================================================ */
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(6, 3, 1, 0.56);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-panel {
+  width: min(360px, 94vw);
+  height: 100%;
+  padding: 24px 24px 32px;
+  background: linear-gradient(180deg, #21150d 0%, #140c07 100%);
+  border-left: 1px solid rgba(231, 201, 133, 0.28);
+  box-shadow: -20px 0 48px rgba(0, 0, 0, 0.72);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.settings-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(231, 201, 133, 0.18);
+}
+
+.settings-panel__title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--brass-light);
+}
+
+.settings-panel__sub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: rgba(245, 238, 219, 0.58);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-section__label {
+  margin: 0;
+  font-family: var(--font-stamp);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(231, 201, 133, 0.85);
+}
+
+.settings-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.settings-paper-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(231, 201, 133, 0.2);
+  background: rgba(14, 9, 5, 0.55);
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.settings-paper-card--active {
+  border-color: var(--brass-light);
+  background: rgba(54, 36, 18, 0.68);
+  box-shadow: 0 0 0 1px rgba(231, 201, 133, 0.35);
+}
+
+.settings-paper-preview {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(92, 66, 36, 0.25);
+}
+
+.settings-paper-name {
+  font-size: 0.7rem;
+  color: rgba(245, 238, 219, 0.88);
+}
+
+.settings-ink-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-ink-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(231, 201, 133, 0.2);
+  background: rgba(14, 9, 5, 0.55);
+  font-size: 0.78rem;
+  color: rgba(245, 238, 219, 0.88);
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.settings-ink-btn--active {
+  border-color: var(--brass-light);
+  background: rgba(54, 36, 18, 0.72);
+}
+
+.settings-ink-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 238, 219, 0.65);
+  flex-shrink: 0;
+}
+
+.settings-ambient-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.settings-ambient-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(231, 201, 133, 0.2);
+  background: rgba(14, 9, 5, 0.55);
+  font-size: 0.74rem;
+  color: rgba(245, 238, 219, 0.82);
+  transition: all 0.18s ease;
+}
+
+.settings-ambient-btn--active {
+  border-color: var(--brass-light);
+  background: rgba(54, 36, 18, 0.78);
+  color: var(--brass-light);
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  font-size: 0.78rem;
+  color: rgba(245, 238, 219, 0.84);
+  cursor: pointer;
+}
+
+.settings-toggle-row input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #c79a46;
+  cursor: pointer;
+}
+
+/* Responsive tweaks for full-screen writing view */
+@media (max-width: 780px) {
+  .ws-paper-sheet {
+    padding: 28px 24px 64px;
+  }
+  .ws-margin-rule {
+    right: 18px;
+  }
+  .ws-paper-bail {
+    padding: 0 36px;
+  }
+  .ws-collar {
+    padding: 0 14px;
+  }
+  .ws-spool {
+    display: none;
+  }
+  .ws-footer-meta .ws-saved-label,
+  .ws-footer-meta .ws-meta-sep:last-of-type {
+    display: none;
+  }
+  .desk-prop--inkwell,
+  .desk-prop--clock {
+    display: none;
+  }
+}
